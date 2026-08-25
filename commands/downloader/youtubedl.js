@@ -75,10 +75,9 @@ module.exports = [{
         if (!ctx.helper.isUrl(url)) return await ctx.reply(ctx.format.info(config.msg.invalidUrl));
 
         try {
-            https: //api..com/api/download/ytmp4?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D0Uhh62MUEic
-                const apiUrl = ctx.api.createUrl("faaa", "/faa/ytmp4", {
-                    url
-                });
+            const apiUrl = ctx.api.createUrl("faaa", "/faa/ytmp4", {
+                url
+            });
             const result = (await ctx.request.get(apiUrl)).data.result.download_url;
             const content = flag.document ? {
                 document: {
@@ -94,8 +93,7 @@ module.exports = [{
                 caption: `❖ ${ctx.format.bold("URL")}: ${url}`
             };
             await ctx.reply(content);
-        }
-        catch (error) {
+        } catch (error) {
             await ctx.helper.handleError(ctx, error, true);
         }
     }
