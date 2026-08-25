@@ -1,3 +1,5 @@
+const moment = require("moment-timezone");
+
 module.exports = {
     name: "quotlychat",
     aliases: ["qc", "quotly"],
@@ -17,16 +19,21 @@ module.exports = {
         try {
             const isQuoted = !ctx.text && ctx.quoted;
             const profilePictureUrl = await ctx.core.profilePictureUrl(isQuoted ? ctx.quoted?.sender : ctx.sender.jid).catch(() => "https://placehold.net/avatar.png");
-            const result = ctx.api.createUrl("nexray", "/maker/qc", {
-                text: input,
-                name: isQuoted ? ctx.quoted?.pushName : ctx.sender.pushName,
-                avatar: profilePictureUrl,
-                color: "abu"
+            const apiUrl = ctx.api.createUrl("azbry", "/maker/qc", {
+                sender_name: isQuoted ? ctx.quoted?.pushName : ctx.sender.pushName,
+                sender_avatar: profilePictureUrl,
+                message: input,
+                time: moment.tz(config.system.timeZone).format("HH:mm"),
+                ...(!isQuoted && ctx.quoted && {
+                    "quoted.name": ctx.quoted.pushName,
+                    "quoted.message": ctx.quoted.body
+                })
             });
+            const result = (await ctx.request.post(apiUrl, null, {
+                responseType: "arraybuffer"
+            })).data;
             await ctx.reply({
-                sticker: {
-                    url: result
-                }
+                sticker: result
             }, {
                 pack: config.sticker.packname,
                 author: config.sticker.author

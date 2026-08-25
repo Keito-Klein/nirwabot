@@ -13,7 +13,7 @@ module.exports = {
                 ctx.format.generateCmdExample(ctx.used, "rei ayanami")
             );
         try {
-            const result = ctx.api.createUrl("alwayscodex", "/api/tools/text2qr", {
+            const result = ctx.api.createUrl("faaa", "/faa/qr-create", {
                 text: input
             });
             await ctx.reply({

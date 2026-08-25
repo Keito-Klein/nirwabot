@@ -2,7 +2,7 @@ const util = require("node:util");
 
 module.exports = {
     name: "collector",
-    aliases: ["collect"],
+    aliases: ["coll", "collect"],
     category: "misc",
     code: async (ctx) => {
         const timeout = parseInt(ctx.args[0], 10) || 60000;

@@ -1,6 +1,6 @@
 module.exports = {
     name: "screenshot",
-    aliases: ["ss", "sshp", "sspc", "sstab", "ssweb"],
+    aliases: ["ss"],
     category: "tool",
     permissions: {
         coin: 10
@@ -15,15 +15,11 @@ module.exports = {
         if (!ctx.helper.isUrl(url)) return await ctx.reply(ctx.format.info(config.msg.invalidUrl));
 
         try {
-            const deviceMap = {
-                sshp: "mobile",
-                sstab: "tablet"
-            };
-            const device = deviceMap[ctx.used] || "desktop";
-            const result = ctx.api.createUrl("alwayscodex", "/api/tools/ssweb", {
+            const apiUrl = ctx.api.createUrl("nexray", "/tools/ssweb", {
                 url,
                 device
             });
+            const result = (await ctx.request.get(apiUrl)).data.result.file_url;
             await ctx.reply({
                 image: {
                     url: result

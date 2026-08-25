@@ -1,6 +1,6 @@
 module.exports = {
     name: "tiktokdl",
-    aliases: ["tiktok", "tt", "ttdl", "vt", "vtdl"],
+    aliases: ["tiktok", "tt", "ttdl"],
     category: "downloader",
     permissions: {
         coin: 10

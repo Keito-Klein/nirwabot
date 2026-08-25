@@ -1,5 +1,6 @@
 module.exports = {
     name: "group",
+    aliases: ["g"],
     category: "group",
     permissions: {
         admin: true,

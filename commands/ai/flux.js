@@ -12,8 +12,8 @@ module.exports = {
                 ctx.format.generateCmdExample(ctx.used, "anime girl with short blue hair")
             );
         try {
-            const result = ctx.api.createUrl("alwayscodex", "/api/imageai/text2imgv2", {
-                teks: input
+            const result = ctx.api.createUrl("omegatech", "/api/ai/flux", {
+                prompt: input
             });
             await ctx.reply({
                 image: {

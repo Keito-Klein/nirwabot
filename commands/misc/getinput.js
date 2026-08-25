@@ -1,5 +1,6 @@
 module.exports = {
     name: "getinput",
+    aliases: ["input"],
     category: "misc",
     code: async (ctx) => {
         const input = ctx.text || ctx.quoted?.body;

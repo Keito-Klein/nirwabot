@@ -1,5 +1,6 @@
 module.exports = {
     name: "dice",
+    aliases: ["dadu"],
     category: "game",
     code: async (ctx) => {
         const input = parseInt(ctx.args[0]);

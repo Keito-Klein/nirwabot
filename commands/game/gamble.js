@@ -1,5 +1,6 @@
 module.exports = {
     name: "gamble",
+    aliases: ["slot"],
     category: "game",
     code: async (ctx) => {
         const input = parseInt(ctx.args[0], 10);

@@ -1,5 +1,6 @@
 module.exports = [{
     name: "mute",
+    aliases: ["bungkam"],
     category: "group",
     permissions: {
         admin: true,

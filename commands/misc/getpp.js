@@ -1,6 +1,6 @@
 module.exports = {
     name: "getpp",
-    aliases: ["geticon"],
+    aliases: ["pp"],
     category: "misc",
     code: async (ctx) => {
         const target = await ctx.target();

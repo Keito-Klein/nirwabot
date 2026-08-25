@@ -1,5 +1,6 @@
 module.exports = [{
     name: "brat",
+    aliases: ["br"],
     category: "maker",
     permissions: {
         coin: 10
@@ -13,7 +14,7 @@ module.exports = [{
             );
         if (input.length > 1000) return await ctx.reply(ctx.format.info("Maksimal 1000 karakter!"));
         try {
-            const result = ctx.api.createUrl("nexray", "/maker/brat", {
+            const result = ctx.api.createUrl("azbry", "/api/maker/brat", {
                 text: input
             });
             await ctx.reply({
@@ -30,7 +31,7 @@ module.exports = [{
     }
 }, {
     name: "bratgif",
-    aliases: ["bratvid", "bratvideo"],
+    aliases: ["brv", "bratvid", "bratvideo"],
     category: "maker",
     permissions: {
         coin: 10
@@ -44,7 +45,7 @@ module.exports = [{
             );
         if (input.length > 1000) return await ctx.reply(ctx.format.info("Maksimal 1000 karakter!"));
         try {
-            const result = ctx.api.createUrl("nexray", "/maker/bratvid", {
+            const result = ctx.api.createUrl("azbry", "/api/maker/bratvid", {
                 text: input
             });
             await ctx.reply({

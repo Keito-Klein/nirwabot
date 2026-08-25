@@ -1,5 +1,3 @@
-const moment = require("moment-timezone");
-
 module.exports = {
     name: "iphonequotedchat",
     aliases: ["iqc"],
@@ -16,18 +14,17 @@ module.exports = {
             );
         if (input.length > 1000) return await ctx.reply(ctx.format.info("Maksimal 1000 karakter!"));
         try {
-            const result = ctx.api.createUrl("nexray", "/maker/v1/iqc", {
-                text: input,
-                provider: "AXIS",
-                jam: moment.tz(config.system.timeZone).format("HH:mm"),
-                baterai: Math.floor(Math.random() * 100) + 1
-            });
+            https: //api.azbry.com/api/maker/iqc?text=hey
+                const result = ctx.api.createUrl("azbry", "/maker/iqc", {
+                    text: input
+                });
             await ctx.reply({
                 image: {
                     url: result
                 }
             });
-        } catch (error) {
+        }
+        catch (error) {
             await ctx.helper.handleError(ctx, error, true);
         }
     }

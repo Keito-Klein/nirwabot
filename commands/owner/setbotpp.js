@@ -1,6 +1,6 @@
 module.exports = {
     name: "setbotpp",
-    aliases: ["setboticon", "seticonbot", "setppbot"],
+    aliases: ["setppbot"],
     category: "owner",
     permissions: {
         owner: true

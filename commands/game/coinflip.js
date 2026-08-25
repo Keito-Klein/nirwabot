@@ -1,5 +1,6 @@
 module.exports = {
     name: "coinflip",
+    aliases: ["flip"],
     category: "game",
     code: async (ctx) => {
         const input = ctx.args[0]?.toLowerCase();

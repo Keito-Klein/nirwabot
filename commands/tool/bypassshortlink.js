@@ -14,10 +14,10 @@ module.exports = {
             );
         if (!ctx.helper.isUrl(url)) return await ctx.reply(ctx.format.info(config.msg.invalidUrl));
         try {
-            const apiUrl = ctx.api.createUrl("alwayscodex", "/api/solve/bypasslink", {
+            const apiUrl = ctx.api.createUrl("omegatech", "/api/tools/all-bypass", {
                 url
             });
-            const result = (await ctx.request.get(apiUrl)).data.result.bypassedUrl;
+            const result = (await ctx.request.get(apiUrl)).data.result;
             await ctx.reply(result);
         } catch (error) {
             await ctx.helper.handleError(ctx, error, true);

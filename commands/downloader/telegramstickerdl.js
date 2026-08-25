@@ -40,7 +40,7 @@ const prepareStickerPacks = async (ctx, stickers, title, name, packId) => {
 
 module.exports = {
     name: "telegramstickerdl",
-    aliases: ["telesticker", "telegramsticker"],
+    aliases: ["telegramsticker", "telesticker", "telestickerdl"],
     category: "downloader",
     permissions: {
         premium: true
@@ -50,7 +50,7 @@ module.exports = {
         if (!url)
             return await ctx.reply(
                 `${ctx.format.generateInstruction(["send"], ["text"])}\n` +
-                ctx.format.generateCmdExample(ctx.used, "https://t.me/addstickers/ReiAyanamiEvangelionCute")
+                ctx.format.generateCmdExample(ctx.used, "https://t.me/addstickers/reigalaxybllue")
             );
         if (!ctx.helper.isUrl(url)) return await ctx.reply(ctx.format.info(config.msg.invalidUrl));
 

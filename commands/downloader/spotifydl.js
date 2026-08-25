@@ -25,20 +25,20 @@ module.exports = {
         if (!ctx.helper.isUrl(url)) return await ctx.reply(ctx.format.info(config.msg.invalidUrl));
 
         try {
-            const apiUrl = ctx.api.createUrl("alwayscodex", "/api/downloader/spotify", {
+            const apiUrl = ctx.api.createUrl("nexray", "/downloader/spotify", {
                 url
             });
             const result = (await ctx.request.get(apiUrl)).data.result;
             const content = flag.document ? {
                 document: {
-                    url: result.download_url
+                    url: result.url
                 },
                 fileName: `${result.title}.mp3`,
                 mimetype: "audio/mpeg",
                 caption: `❖ ${ctx.format.bold("URL")}: ${url}`
             } : {
                 audio: {
-                    url: result.download_url
+                    url: result.url
                 },
                 mimetype: "audio/mpeg"
             };

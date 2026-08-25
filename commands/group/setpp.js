@@ -1,6 +1,5 @@
 module.exports = {
     name: "setpp",
-    aliases: ["seticon"],
     category: "group",
     permissions: {
         admin: true,

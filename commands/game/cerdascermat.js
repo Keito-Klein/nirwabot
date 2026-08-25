@@ -2,6 +2,7 @@ const sessions = new Map();
 
 module.exports = {
     name: "cerdascermat",
+    aliases: ["cc"],
     category: "game",
     code: async (ctx) => {
         if (sessions.has(ctx.id)) return await ctx.reply(ctx.format.info("Sesi permainan sedang berjalan!"));

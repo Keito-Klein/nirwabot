@@ -44,10 +44,10 @@ module.exports = {
                     `❖ ${ctx.format.bold("Artis")}: ${searchResult.artist}\n` +
                     `❖ ${ctx.format.bold("URL")}: ${searchResult.url}`
                 );
-                const downloadApiUrl = ctx.api.createUrl("alwayscodex", "/api/downloader/spotify", {
+                const downloadApiUrl = ctx.api.createUrl("nexray", "/downloader/spotify", {
                     url: searchResult.url
                 });
-                downloadResult = (await ctx.request.get(downloadApiUrl)).data.result.download_url;
+                downloadResult = (await ctx.request.get(downloadApiUrl)).data.result.url;
             } else {
                 const searchApiUrl = ctx.api.createUrl("nexray", "/search/youtube", {
                     q: input
@@ -58,11 +58,11 @@ module.exports = {
                     `❖ ${ctx.format.bold("Artis")}: ${searchResult.channel}\n` +
                     `❖ ${ctx.format.bold("URL")}: ${searchResult.url}`
                 );
-                const downloadApiUrl = ctx.api.createUrl("alwayscodex", "/api/downloader/savetube", {
+                const downloadApiUrl = ctx.api.createUrl("nexray", "/downloader/savetube", {
                     url: searchResult.url,
                     quality: "mp3"
                 });
-                downloadResult = (await ctx.request.get(downloadApiUrl)).data.result.download;
+                downloadResult = (await ctx.request.get(downloadApiUrl)).data.result.url;
             }
 
             if (config.system.autoTypingOnCmd) await ctx.simulateTyping()
