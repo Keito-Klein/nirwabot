@@ -1,11 +1,9 @@
 const Check = require("./check");
-const Permissions = require("./permissions");
-const Restrictions = require("./restrictions");
 const Track = require("./track");
+const Validate = require("./validate");
 
 module.exports = (bot) => {
     Check(bot);
-    Permissions(bot);
-    Restrictions(bot);
     Track(bot);
+    Validate(bot);
 };
