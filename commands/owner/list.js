@@ -20,6 +20,23 @@ module.exports = [{
         });
     }
 }, {
+    name: "listgroup",
+    aliases: ["listgc"],
+    category: "owner",
+    permissions: {
+        owner: true
+    },
+    code: async (ctx) => {
+        const groups = await ctx.client.groupFetchAllParticipating();
+        const groupList = Object.values(groups);
+        let groupMentions = [];
+        const resultText = groupList.map(group =>
+            `❖ ${ctx.format.bold("Nama")}: ${group.subject}\n` +
+            `❖ ${ctx.format.bold("ID")}: ${group.id}`
+        ).join("\n\n");
+        await ctx.reply(resultText.trim() || ctx.format.info(config.msg.notFound));
+    }
+}, {
     name: "listpremiumuser",
     aliases: ["listprem", "listpremium"],
     category: "owner",

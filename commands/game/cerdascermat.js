@@ -82,7 +82,7 @@ module.exports = {
                 const participantDb = collCtx.db.user;
                 const isUnlimited = collCtx.sender.isOwner() || participantDb?.premium;
 
-                if (game.wrongAnswered.includes(collCtx.sender.jid)) return;
+                if (game.wrongAnswered.includes(collCtx.sender.lid)) return;
                 if (participantAnswer === game.answerKey) {
                     sessions.delete(ctx.id);
                     collector.stop();
@@ -101,7 +101,7 @@ module.exports = {
                         buttons: playAgain
                     });
                 } else {
-                    game.wrongAnswered.push(collCtx.sender.jid);
+                    game.wrongAnswered.push(collCtx.sender.lid);
                     await collCtx.reply(ctx.format.info(`Salah!`));
                 }
             });

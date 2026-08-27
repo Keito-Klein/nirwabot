@@ -1,5 +1,6 @@
 module.exports = {
     name: "setmaxwarnings",
+    aliases: ["setmaxwarn"],
     category: "group",
     permissions: {
         admin: true,

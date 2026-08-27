@@ -13,7 +13,7 @@ module.exports = {
                 ctx.format.generateCmdExample(ctx.used, "nirwabot")
             );
         try {
-            await ctx.group().updateProfileName(input);
+            await ctx.core.updateProfileName(input);
             await ctx.reply(ctx.format.info("Berhasil mengubah nama grup!"));
         } catch (error) {
             await ctx.helper.handleError(ctx, error);

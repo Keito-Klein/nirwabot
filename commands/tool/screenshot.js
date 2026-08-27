@@ -16,8 +16,7 @@ module.exports = {
 
         try {
             const apiUrl = ctx.api.createUrl("nexray", "/tools/ssweb", {
-                url,
-                device
+                url
             });
             const result = (await ctx.request.get(apiUrl)).data.result.file_url;
             await ctx.reply({

@@ -33,8 +33,8 @@ module.exports = {
             const isJackpot = middleRow.every(v => v === middleRow[0]);
             const isWin = middleRow[0] === middleRow[1] || middleRow[0] === middleRow[2] || middleRow[1] === middleRow[2];
 
-            const slotText = `${topRow[0]} | ${middleRow[0]} | ${bottomRow[0]}\n` +
-                `${topRow[1]} | ${middleRow[1]} | ${bottomRow[1]} <===\n` +
+            const slotText = `${topRow[1]} | ${middleRow[1]} | ${bottomRow[1]}\n` +
+                `${topRow[0]} | ${middleRow[0]} | ${bottomRow[0]} <===\n` +
                 `${topRow[2]} | ${middleRow[2]} | ${bottomRow[2]}`;
 
             let responseText = "";

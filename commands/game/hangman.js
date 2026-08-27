@@ -37,7 +37,7 @@ module.exports = {
             const collector = ctx.MessageCollector({
                 time: game.timeout,
                 filter: (collCtx) => {
-                    if (collCtx.sender.jid !== ctx.sender.jid) return false;
+                    if (ctx.helper.areJidsSameUser(collCtx.sender.jid, ctx.sender.jid)) return false;
                     if (collCtx.msg.body?.startsWith(`surrender_`)) return true;
                     const body = collCtx.msg.body?.toLowerCase() || "";
                     return body.length === 1 && /[a-z]/.test(body);
@@ -53,29 +53,8 @@ module.exports = {
                 const answer = collCtx.msg.body?.toLowerCase();
                 const isUnlimited = collCtx.sender.isOwner() || collCtx.db.user?.premium;
 
-                if (answer === `surrender_${ctx.used.command}`) {
-                    sessions.delete(sessionsKey);
-                    collector.stop();
-                    return await collCtx.reply({
-                        text: ctx.format.info(`Anda menyerah! Jawaban: ${word}`),
-                        buttons: playAgain
-                    });
-                }
-
-                if (game.guessed.has(answer)) return await collCtx.reply("Huruf sudah ditebak!");
+                if (game.guessed.has(answer)) await collCtx.reply("Huruf sudah ditebak!");
                 game.guessed.add(answer);
-
-                if (!word.includes(answer)) {
-                    game.lives--;
-                    if (game.lives <= 0) {
-                        sessions.delete(sessionsKey);
-                        collector.stop();
-                        return await collCtx.reply({
-                            text: ctx.format.info(`Permainan berakhir! Jawaban: ${word}`),
-                            buttons: playAgain
-                        });
-                    }
-                }
 
                 const display = render(word, game.guessed);
                 if (!display.includes("_")) {
@@ -85,8 +64,25 @@ module.exports = {
                     if (!isUnlimited) senderDb.coin += game.coin;
                     senderDb.winGame += 1;
                     senderDb.save();
-                    return await collCtx.reply({
+                    await collCtx.reply({
                         text: ctx.format.info(`Benar! Jawaban: ${word} +${game.coin} koin`),
+                        buttons: playAgain
+                    });
+                } else if (!word.includes(answer)) {
+                    game.lives--;
+                    if (game.lives <= 0) {
+                        sessions.delete(sessionsKey);
+                        collector.stop();
+                        await collCtx.reply({
+                            text: ctx.format.info(`Permainan berakhir! Jawaban: ${word}`),
+                            buttons: playAgain
+                        });
+                    }
+                } else if (answer === `surrender_${ctx.used.command}`) {
+                    sessions.delete(sessionsKey);
+                    collector.stop();
+                    return await collCtx.reply({
+                        text: ctx.format.info(`Anda menyerah! Jawaban: ${word}`),
                         buttons: playAgain
                     });
                 }

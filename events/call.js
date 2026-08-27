@@ -9,7 +9,7 @@ module.exports = (bot) => {
         const fromId = bot.getId(fromJid);
         const isOwner = bot.checkOwner(fromJid);
         const fromDb = bot.getDb("users", fromJid);
-        const botDb = ctx.db.bot;
+        const botDb = bot.getDb("bot");
 
         if (call?.isGroup || isOwner || fromDb?.banned) return;
 

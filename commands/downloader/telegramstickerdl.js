@@ -6,9 +6,10 @@ const chunkArray = (array, chunkSize) => {
 
 const getFileSize = async (ctx, url) => {
     try {
-        const result = (await ctx.request.head(url)).headers;
-        const content = result["content-length"];
-        return content ? parseInt(content) : null;
+        const result = (await ctx.request.get(url, {
+            method: "HEAD"
+        })).headers;
+        return result["content-length"] ? parseInt(result["content-length"]) : null;
     } catch {
         return null;
     }

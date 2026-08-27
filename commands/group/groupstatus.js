@@ -8,7 +8,8 @@ module.exports = {
     },
     code: async (ctx) => {
         const input = ctx.text || ctx.quoted?.body;
-        if (!input)
+        const type = ctx.isMedia(["image", "video"]);
+        if (!input && !type)
             return await ctx.reply(
                 `${ctx.format.generateInstruction(["send"], ["text"])}\n` +
                 ctx.format.generateCmdExample(ctx.used, "halo, dunia!")
@@ -16,8 +17,7 @@ module.exports = {
 
         try {
             let content;
-            const type = ctx.isMedia(["image", "video"]);
-            if (["image", "video"].includes(type)) {
+            if (type) {
                 const buffer = await ctx.msg.media.download() || await ctx.quoted.media.download();
                 content = {
                     [type]: buffer,

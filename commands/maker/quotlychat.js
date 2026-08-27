@@ -19,7 +19,7 @@ module.exports = {
         try {
             const isQuoted = !ctx.text && ctx.quoted;
             const profilePictureUrl = await ctx.core.profilePictureUrl(isQuoted ? ctx.quoted?.sender : ctx.sender.jid).catch(() => "https://placehold.net/avatar.png");
-            const apiUrl = ctx.api.createUrl("azbry", "/maker/qc", {
+            const apiUrl = ctx.api.createUrl("azbry", "/api/maker/qcwa", {
                 sender_name: isQuoted ? ctx.quoted?.pushName : ctx.sender.pushName,
                 sender_avatar: profilePictureUrl,
                 message: input,

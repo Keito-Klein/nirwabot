@@ -32,14 +32,32 @@ class QuizGame {
         return ctx.format.ucwords(answer);
     }
 
+    async getQuestionData(ctx) {
+        const apiUrl = ctx.api.createUrl("siputzx", this.apiEndpoint);
+        const res = await ctx.request.get(apiUrl);
+        return res.data?.data?.data || res.data?.data || res.data;
+    }
+
     async handle(ctx) {
         const sessionKey = `${ctx.id}_${this.name}`;
         if (sessions.has(sessionKey)) return await ctx.reply(ctx.format.info("Sesi permainan sedang berjalan!"));
 
         try {
-            const apiUrl = ctx.api.createUrl("siputzx", this.apiEndpoint);
-            const response = await ctx.request.get(apiUrl);
-            const data = response.data?.data?.data || response.data?.data || response.data;
+            let data = await this.getQuestionData(ctx);
+            let maxRetry = 3;
+            while (maxRetry > 0) {
+                const mediaUrl = this.imageKey ? data[this.imageKey] : (this.audioKey ? data[this.audioKey] : null);
+                if (!mediaUrl) break;
+                try {
+                    await ctx.request.get(mediaUrl, {
+                        method: "HEAD"
+                    });
+                    break;
+                } catch {
+                    maxRetry--;
+                    data = await this.getQuestionData(ctx);
+                }
+            }
             const game = {
                 coin: this.coinReward,
                 timeout: this.timeout,
@@ -109,7 +127,6 @@ class QuizGame {
                     }
                     const clue = game.answer.replace(/[aiueo]/g, "_");
                     await collCtx.reply(ctx.format.monospace(clue.toUpperCase()));
-                    return;
                 } else if (participantAnswer === `surrender_${ctx.used.command}`) {
                     sessions.delete(sessionKey);
                     collector.stop();
@@ -118,7 +135,6 @@ class QuizGame {
                         text: ctx.format.info(`Anda menyerah! Jawaban: ${formattedAnswer}.`),
                         buttons: playAgain
                     });
-                    return;
                 } else if (ctx.helper.didYouMean(participantAnswer, [game.answer]) === game.answer) {
                     await collCtx.reply(ctx.format.info("Sedikit lagi!"));
                 }

@@ -1,5 +1,6 @@
 module.exports = {
     name: "nanobanana",
+    aliases: ["nano"],
     category: "ai",
     permissions: {
         premium: true

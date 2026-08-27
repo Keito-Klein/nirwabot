@@ -27,7 +27,7 @@ module.exports = {
             const apiUrl = ctx.api.createUrl("omegatech", "/api/ai/chatgpt-v2", {
                 action: "chat",
                 message: input,
-                ...(senderDb.sessionId?.chatgpt && {
+                ...(Array.isArray(senderDb.sessionId?.chatgpt) && {
                     chatId: senderDb.sessionId.chatgpt[0],
                     sessionId: senderDb.sessionId.chatgpt[1]
                 })
@@ -37,7 +37,11 @@ module.exports = {
                 (senderDb.sessionId ||= {}).chatgpt = [result.chatId, result.sessionId];
                 senderDb.save();
             }
-            await ctx.reply(result.reply);
+            await ctx.reply({
+                richResponse: [{
+                    text: result.reply
+                }]
+            });
         } catch (error) {
             await ctx.helper.handleError(ctx, error, true);
         }
